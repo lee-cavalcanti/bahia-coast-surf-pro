@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+BAHIA COAST SURF PRO 2019 — PRAIA DO FORTE
+=========================================================
+
+DESIGN & DEVELOPMENT
+LEE CAVALCANTI
+Independent Designer & Front-end Developer
+
+Project scope:
+- Interface and visual design
+- HTML5 architecture
+- Tailwind CSS styling
+- JavaScript interactions
+- Multilingual interface (EN / PT / ES / FR)
+- Registration form and validation
+- Dynamic competition schedule
+
+Original work and implementation by Lee Cavalcanti.
+Unauthorized reproduction or redistribution is prohibited.
+
+© 2026 Lee Cavalcanti. All rights reserved.
+=========================================================
+-->
+
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="author" content="Lee Cavalcanti" />
+  <meta name="copyright" content="© 2026 Lee Cavalcanti. All rights reserved." />
+  <meta name="description" content="Bahia Coast Surf Pro 2019 — Praia do Forte. An international surfing competition portal designed and developed by Lee Cavalcanti." />
+
+  <title>Bahia Coast Surf Pro 2019 — Praia do Forte</title>
+
+  <!--
+  =========================================================
+  AUTHOR: LEE CAVALCANTI
+  DESIGN & DEVELOPMENT
+  =========================================================
+  -->
+
+  <!-- Load Inter font family for crisp editorial legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for responsive layout and coastal design tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    /*
+    =========================================================
+    LEE CAVALCANTI — FRONT-END DEVELOPMENT
+    Tailwind CSS configuration
+    =========================================================
+    */
+
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#051524',
+              900: '#082138',
+              800: '#0E3354',
+              700: '#164873',
+            },
+            sand: {
+              50: '#FCFBF7',
+              100: '#F6F2E9',
+              200: '#EAE2D2',
+              300: '#D8CCB6',
+            },
+            seafoam: {
+              300: '#6BE3D3',
+              400: '#35C8B7',
+              500: '#17A899',
+              600: '#0E8579',
+            },
+          },
+          boxShadow: {
+            coastal: '0 20px 50px -15px rgba(8, 33, 56, 0.14)',
+            card: '0 8px 30px -10px rgba(8, 33, 56, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /*
+    =========================================================
+    BAHIA COAST SURF PRO 2019
+    VISUAL DESIGN & CSS IMPLEMENTATION
+    AUTHOR: LEE CAVALCANTI
+    =========================================================
+    */
+
+    /* Subtle coastal ocean gradient and editorial wave divider styling */
+    .ocean-hero-bg {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(53, 200, 183, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(23, 168, 153, 0.18) 0%, transparent 50%),
+        linear-gradient(155deg, #051524 0%, #082138 52%, #0E3354 100%);
+    }
+
+    .wave-line {
+      background: linear-gradient(90deg, #17A899 0%, #6BE3D3 50%, #17A899 100%);
+    }
+
+    /* Smooth tab & language transition helper */
+    .fade-section {
+      transition: opacity 0.22s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-sand-50 text-navy-900 font-sans antialiased selection:bg-seafoam-400 selection:text-navy-950">
+
+  <!-- Top Navigation Bar with 4-Language Switcher -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+
+        <!-- Brand / Event Mark -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <span class="w-10 h-10 rounded-xl bg-seafoam-500/15 border border-seafoam-400/40 flex items-center justify-center text-seafoam-300 group-hover:bg-seafoam-400 group-hover:text-navy-950 transition-colors">
+
+            <!-- Inline SVG Surf Wave Icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 16c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2c1 0 1.6.3 2 .7" />
+              <path d="M2 20c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2c1 0 1.6.3 2 .7" />
+              <path d="M4 11.5C6.5 7.5 11.5 5 17.5 5c2.2 0 3.8.5 4.5 1-1.2 3.2-4.4 6-9.5 6-2.8 0-5.4-.2-8.5.5Z" />
+            </svg>
+          </span>
+
+          <div>
+            <span class="block text-sm sm:text-base font-bold tracking-tight text-white">
+              BAHIA COAST SURF PRO <span class="text-seafoam-400">2019</span>
+            </span>
+
+            <span class="block text-[11px] uppercase tracking-widest text-sand-200/75">
+              Praia do Forte · Bahia
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-sand-100/90">
+          <a href="#highlights" data-i18n="navHighlights" class="hover:text-seafoam-300 transition-colors">Highlights</a>
+          <a href="#schedule" data-i18n="navSchedule" class="hover:text-seafoam-300 transition-colors">Schedule & Divisions</a>
+          <a href="#registration" data-i18n="navRegister" class="hover:text-seafoam-300 transition-colors">Registration</a>
+        </nav>
+
+        <!-- 4-Language Switcher (EN, PT, ES, FR) -->
+        <div class="flex items-center gap-1.5 bg-navy-900 border border-white/15 rounded-xl p-1" role="group" aria-label="Language Selector">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">EN</button>
+          <button type="button" data-lang="pt" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">PT</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">ES</button>
+          <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">FR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="ocean-hero-bg text-white relative overflow-hidden">
+
+    <!-- Decorative SVG Coastal Contour Graphic -->
+    <svg class="pointer-events-none absolute -right-16 top-10 w-[440px] h-[440px] text-seafoam-400/10" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" />
+      <circle cx="200" cy="200" r="140" stroke="currentColor" stroke-width="1.5" />
+      <path d="M55 235C110 185 165 275 225 220C275 175 315 205 350 185" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Main Editorial Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-seafoam-500/15 border border-seafoam-400/35 text-seafoam-300 text-xs sm:text-sm font-semibold tracking-wide">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+
+            <span data-i18n="heroDateBadge">November 15–17, 2019</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+            <span data-i18n="heroTitleLine1">Bahia Coast Surf Pro</span>
+            <span class="block text-seafoam-400 mt-1" data-i18n="heroTitleLine2">Praia do Forte 2019</span>
+          </h1>
+
+          <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-sand-100/85 max-w-2xl leading-relaxed">
+            Three days of high-performance tropical surfing along the coconut-lined reefs and warm Atlantic swells of Praia do Forte, Mata de São João, Bahia, Brazil.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#registration" data-i18n="heroPrimaryCta" class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-seafoam-400 hover:bg-seafoam-300 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-seafoam-500/20 transition-all">
+              Register Competitor
+            </a>
+
+            <a href="#schedule" data-i18n="heroSecondaryCta" class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all">
+              View Schedule & Divisions
+            </a>
+          </div>
+        </div>
+
+        <!-- Event Location & Conditions Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-navy-900/90 border border-white/15 rounded-3xl p-6 sm:p-7 shadow-coastal space-y-5">
+
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <p data-i18n="locationLabel" class="text-xs uppercase tracking-widest text-seafoam-300 font-semibold">
+                  Official Venue
+                </p>
+
+                <h2 data-i18n="locationName" class="text-xl font-bold text-white mt-1">
+                  Praia do Forte · Mata de São João
+                </h2>
+
+                <p data-i18n="locationRegion" class="text-sm text-sand-200/75 mt-0.5">
+                  North Coast, Bahia, Brazil · 12°34′S 38°00′W
+                </p>
+              </div>
+
+              <span class="w-11 h-11 rounded-2xl bg-seafoam-500/15 border border-seafoam-400/30 flex items-center justify-center text-seafoam-300 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+
+              <div class="bg-navy-950/75 border border-white/10 rounded-2xl p-3.5">
+                <span data-i18n="statDatesLabel" class="block text-xs text-sand-200/70">Event Dates</span>
+                <span data-i18n="statDatesVal" class="block text-sm sm:text-base font-bold text-white mt-0.5">Nov 15–17, 2019</span>
+              </div>
+
+              <div class="bg-navy-950/75 border border-white/10 rounded-2xl p-3.5">
+                <span data-i18n="statWaterLabel" class="block text-xs text-sand-200/70">Water Temp</span>
+                <span data-i18n="statWaterVal" class="block text-sm sm:text-base font-bold text-seafoam-300 mt-0.5">26°C – 27°C</span>
+              </div>
+
+              <div class="bg-navy-950/75 border border-white/10 rounded-2xl p-3.5">
+                <span data-i18n="statSwellLabel" class="block text-xs text-sand-200/70">Expected Swell</span>
+                <span data-i18n="statSwellVal" class="block text-sm sm:text-base font-bold text-white mt-0.5">3–5 ft Trade East</span>
+              </div>
+
+              <div class="bg-navy-950/75 border border-white/10 rounded-2xl p-3.5">
+                <span data-i18n="statPurseLabel" class="block text-xs text-sand-200/70">Total Purse</span>
+                <span data-i18n="statPurseVal" class="block text-sm sm:text-base font-bold text-seafoam-300 mt-0.5">R$ 60,000</span>
+              </div>
+            </div>
+
+            <p data-i18n="locationNote" class="text-xs text-sand-200/75 leading-relaxed">
+              Check-in &amp; athlete briefing open Friday, Nov 15 at 07:00 BRT at the Praia do Forte Beach Arena. Boardshorts &amp; rashguards recommended.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Coastal Wave Transition -->
+    <div class="w-full overflow-hidden leading-none text-sand-50">
+      <svg class="w-full h-10 sm:h-14 block" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,32 C240,80 480,0 720,40 C960,80 1200,10 1440,45 L1440,80 L0,80 Z" fill="currentColor" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Event Highlights & Wave / Format Section -->
+  <section id="highlights" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-3xl mb-12">
+      <span data-i18n="highlightsEyebrow" class="text-xs font-bold uppercase tracking-widest text-seafoam-600">
+        Competition &amp; Ocean Profile
+      </span>
+
+      <h2 data-i18n="highlightsTitle" class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-2">
+        Built for Flow, Speed &amp; Clean Reef Lines
+      </h2>
+
+      <p data-i18n="highlightsSubtitle" class="text-navy-800/80 text-base sm:text-lg mt-3 leading-relaxed">
+        Set along Bahia’s protected coastal reserve, Praia do Forte pairs playful sandbars with groomed point and reef breaks ideal for progressive maneuvers and classic trim.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+      <!-- Card 1 -->
+      <article class="bg-white rounded-3xl p-7 border border-sand-200 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-seafoam-400/15 text-seafoam-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 12c2.5-3 5.5-3 8 0s5.5 3 8 0 3.5-2 4-1.5" />
+              <path d="M2 17c2.5-3 5.5-3 8 0s5.5 3 8 0 3.5-2 4-1.5" />
+            </svg>
+          </div>
+
+          <h3 data-i18n="card1Title" class="text-xl font-bold text-navy-900">
+            Warm Atlantic Swells
+          </h3>
+
+          <p data-i18n="card1Desc" class="text-navy-800/75 text-sm sm:text-base mt-2.5 leading-relaxed">
+            Consistent mid-November trade swells push clean, rippable walls across the main reef and outer sandbanks with crystal-clear tropical water.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-sand-100 text-xs font-semibold uppercase tracking-wider text-seafoam-600" data-i18n="card1Meta">
+          20-Minute Heats · Best 2 Waves
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="bg-white rounded-3xl p-7 border border-sand-200 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-seafoam-400/15 text-seafoam-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+
+          <h3 data-i18n="card2Title" class="text-xl font-bold text-navy-900">
+            International Judging Criteria
+          </h3>
+
+          <p data-i18n="card2Desc" class="text-navy-800/75 text-sm sm:text-base mt-2.5 leading-relaxed">
+            Surfers are scored on commitment, variety of maneuvers, speed, power, and flow across high-scoring sections—rewarding bold rail work and aerials.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-sand-100 text-xs font-semibold uppercase tracking-wider text-seafoam-600" data-i18n="card2Meta">
+          5-Judge Panel · Priority System
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="bg-white rounded-3xl p-7 border border-sand-200 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-seafoam-400/15 text-seafoam-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+
+          <h3 data-i18n="card3Title" class="text-xl font-bold text-navy-900">
+            Coastal Village &amp; Culture
+          </h3>
+
+          <p data-i18n="card3Desc" class="text-navy-800/75 text-sm sm:text-base mt-2.5 leading-relaxed">
+            Steps from the lineup, Praia do Forte offers pedestrian lanes, Baiano cuisine, live acoustic sets, and marine conservation awareness along the shore.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-sand-100 text-xs font-semibold uppercase tracking-wider text-seafoam-600" data-i18n="card3Meta">
+          Athlete Lounge · Live Heat Board
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Schedule & Divisions Section -->
+  <section id="schedule" class="py-16 sm:py-24 bg-sand-100/80 border-y border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span data-i18n="scheduleEyebrow" class="text-xs font-bold uppercase tracking-widest text-seafoam-600">
+            Order of Events &amp; Categories
+          </span>
+
+          <h2 data-i18n="scheduleTitle" class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-2">
+            3-Day Schedule &amp; Divisions
+          </h2>
+        </div>
+
+        <!-- Day Switcher Tabs -->
+        <div class="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-sand-200 shadow-sm" role="tablist" aria-label="Event Days">
+
+          <button type="button" data-day="day1" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer" role="tab">
+            <span data-i18n="day1Tab">Day 1 · Nov 15</span>
+          </button>
+
+          <button type="button" data-day="day2" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer" role="tab">
+            <span data-i18n="day2Tab">Day 2 · Nov 16</span>
+          </button>
+
+          <button type="button" data-day="day3" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer" role="tab">
+            <span data-i18n="day3Tab">Day 3 · Nov 17</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Schedule Timeline Column -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-sand-200 shadow-card">
+
+          <div class="flex items-center justify-between border-b border-sand-200 pb-4 mb-6">
+            <h3 id="scheduleDayHeading" class="text-xl font-bold text-navy-900">
+              Friday, November 15 — Opening Trials &amp; Rounds
+            </h3>
+
+            <span class="w-8 h-1 rounded-full wave-line"></span>
+          </div>
+
+          <ul id="scheduleList" class="space-y-4">
+            <!-- Populated dynamically via JavaScript -->
+          </ul>
+        </div>
+
+        <!-- Divisions & Entry Info Column -->
+        <div class="lg:col-span-5 space-y-4">
+
+          <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-coastal">
+            <h3 data-i18n="divisionsTitle" class="text-xl font-bold text-white">
+              Competition Divisions
+            </h3>
+
+            <p data-i18n="divisionsSubtitle" class="text-sm text-sand-200/80 mt-1.5">
+              Open to national and international competitors. Select your division in the registration form below.
+            </p>
+
+            <div class="mt-5 space-y-3">
+
+              <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="divOpenMenTitle" class="font-bold text-seafoam-300">Open Men (Shortboard)</span>
+                  <span data-i18n="divOpenMenFee" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-sand-100">R$ 180</span>
+                </div>
+
+                <p data-i18n="divOpenMenDesc" class="text-xs text-sand-200/75 mt-1">
+                  Premier performance division · 64 competitor cap
+                </p>
+              </div>
+
+              <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="divOpenWomenTitle" class="font-bold text-seafoam-300">Open Women (Shortboard)</span>
+                  <span data-i18n="divOpenWomenFee" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-sand-100">R$ 160</span>
+                </div>
+
+                <p data-i18n="divOpenWomenDesc" class="text-xs text-sand-200/75 mt-1">
+                  Open women’s championship bracket · 32 competitor cap
+                </p>
+              </div>
+
+              <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="divJuniorTitle" class="font-bold text-seafoam-300">Junior U18</span>
+                  <span data-i18n="divJuniorFee" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-sand-100">R$ 120</span>
+                </div>
+
+                <p data-i18n="divJuniorDesc" class="text-xs text-sand-200/75 mt-1">
+                  Athletes born on or after January 1, 2001 · 32 competitor cap
+                </p>
+              </div>
+
+              <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="divLongboardTitle" class="font-bold text-seafoam-300">Classic Longboard</span>
+                  <span data-i18n="divLongboardFee" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-sand-100">R$ 150</span>
+                </div>
+
+                <p data-i18n="divLongboardDesc" class="text-xs text-sand-200/75 mt-1">
+                  Single-fin / noseriding showcase · Boards 9′0″+ · 24 competitor cap
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitor Registration Section -->
+  <section id="registration" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span data-i18n="regEyebrow" class="text-xs font-bold uppercase tracking-widest text-seafoam-600">
+        2019 Entry Desk
+      </span>
+
+      <h2 data-i18n="regTitle" class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-2">
+        Competitor Registration
+      </h2>
+
+      <p data-i18n="regSubtitle" class="text-navy-800/80 text-base mt-3">
+        Reserve your spot for Bahia Coast Surf Pro 2019 at Praia do Forte. Receive an instant registration summary upon submission.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-sand-200 shadow-coastal p-6 sm:p-10">
+
+      <!-- Validation / Status Banner (replaces alert/confirm) -->
+      <div id="formAlert" class="hidden mb-6 rounded-2xl p-4 text-sm font-medium border" role="alert"></div>
+
+      <form id="registrationForm" novalidate class="space-y-6">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+          <!-- Full Name -->
+          <div>
+            <label for="fullName" data-i18n="labelFullName" class="block text-sm font-semibold text-navy-900 mb-2">
+              Full Name *
+            </label>
+
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Lucas Ferreira"
+              class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-800/40 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+            />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" data-i18n="labelEmail" class="block text-sm font-semibold text-navy-900 mb-2">
+              Email Address *
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="surfer@example.com"
+              class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-800/40 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+            />
+          </div>
+
+          <!-- Nationality / Country -->
+          <div>
+            <label for="country" data-i18n="labelCountry" class="block text-sm font-semibold text-navy-900 mb-2">
+              Country / Nationality *
+            </label>
+
+            <input
+              type="text"
+              id="country"
+              name="country"
+              placeholder="Brazil"
+              class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-800/40 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+            />
+          </div>
+
+          <!-- Division / Category -->
+          <div>
+            <label for="division" data-i18n="labelDivision" class="block text-sm font-semibold text-navy-900 mb-2">
+              Division / Category *
+            </label>
+
+            <select
+              id="division"
+              name="division"
+              class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+            >
+              <!-- Options populated & translated dynamically -->
+            </select>
+          </div>
+
+          <!-- Stance -->
+          <div>
+            <label for="stance" data-i18n="labelStance" class="block text-sm font-semibold text-navy-900 mb-2">
+              Surf Stance *
+            </label>
+
+            <select
+              id="stance"
+              name="stance"
+              class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+            >
+              <!-- Options populated & translated dynamically -->
+            </select>
+          </div>
+
+          <!-- Primary Surfboard -->
+          <div>
+            <label for="boardSpec" data-i18n="labelBoard" class="block text-sm font-semibold text-navy-900 mb-2">
+              Primary Surfboard Dimensions *
+            </label>
+
+            <input
+              type="text"
+              id="boardSpec"
+              name="boardSpec"
+              placeholder="5'11&quot; x 18 3/4&quot; x 2 3/8&quot; Thruster"
+              class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-800/40 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Notes / Club -->
+        <div>
+          <label for="notes" data-i18n="labelNotes" class="block text-sm font-semibold text-navy-900 mb-2">
+            Surf Club / Sponsor / Notes (Optional)
+          </label>
+
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="Associação de Surf da Bahia · Preferred jersey size M"
+            class="w-full rounded-xl border border-sand-300 bg-sand-50/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-800/40 focus:bg-white focus:border-seafoam-500 focus:outline-none focus:ring-2 focus:ring-seafoam-400/30 transition"
+          ></textarea>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <div class="flex items-start gap-3">
+          <input
+            type="checkbox"
+            id="acceptRules"
+            name="acceptRules"
+            class="mt-1 h-4 w-4 rounded border-sand-300 text-seafoam-600 focus:ring-seafoam-500 cursor-pointer"
+          />
+
+          <label for="acceptRules" data-i18n="labelRules" class="text-xs sm:text-sm text-navy-800/85 leading-relaxed cursor-pointer">
+            I confirm my participation for November 15–17, 2019 in Praia do Forte and agree to follow event water-safety rules, heat schedules, and ocean etiquette.
+          </label>
+        </div>
+
+        <!-- Submit & Reset Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+
+          <button
+            type="submit"
+            data-i18n="submitBtn"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base shadow-md transition-all cursor-pointer"
+          >
+            Complete Registration
+          </button>
+
+          <button
+            type="button"
+            id="resetFormBtn"
+            data-i18n="resetBtn"
+            class="text-sm font-semibold text-navy-800/70 hover:text-navy-950 underline underline-offset-4 cursor-pointer"
+          >
+            Clear Form
+          </button>
+        </div>
+      </form>
+
+      <!-- Instant Confirmation Summary Card -->
+      <div id="confirmationCard" class="hidden mt-8 rounded-3xl bg-sand-100 border border-seafoam-500/40 p-6 sm:p-8">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 pb-4">
+
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-seafoam-500/20 text-seafoam-600 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+
+            <div>
+              <h3 data-i18n="confirmTitle" class="text-lg sm:text-xl font-extrabold text-navy-900">
+                Registration Confirmed
+              </h3>
+
+              <p id="confirmPassCode" class="text-xs font-semibold text-seafoam-600 tracking-wider uppercase"></p>
+            </div>
+          </div>
+
+          <span data-i18n="confirmEventTag" class="text-xs font-bold px-3 py-1 rounded-full bg-navy-900 text-seafoam-300">
+            NOV 15–17, 2019 · PRAIA DO FORTE
+          </span>
+        </div>
+
+        <dl id="confirmDetails" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 text-sm">
+          <!-- Populated dynamically via JavaScript -->
+        </dl>
+
+        <div class="mt-6 pt-4 border-t border-sand-200 flex flex-wrap items-center justify-between gap-4">
+
+          <p id="confirmFootnote" class="text-xs text-navy-800/75"></p>
+
+          <button
+            type="button"
+            id="editRegistrationBtn"
+            data-i18n="editBtn"
+            class="px-4 py-2 rounded-xl bg-white border border-sand-300 hover:border-navy-900 text-xs sm:text-sm font-bold text-navy-900 transition cursor-pointer"
+          >
+            Edit Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+  =========================================================
+  FOOTER
+  EVENT INFORMATION + DESIGN & DEVELOPMENT CREDITS
+  =========================================================
+  -->
+
+  <footer class="bg-navy-950 text-sand-200/80 border-t border-white/10">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+
+        <!-- Event Information -->
+        <div>
+          <p class="text-white font-bold text-base">
+            Bahia Coast Surf Pro 2019
+            <span class="text-seafoam-400">·</span>
+            Praia do Forte
+          </p>
+
+          <p data-i18n="footerLocation" class="text-xs sm:text-sm text-sand-200/65 mt-1">
+            Mata de São João, State of Bahia, Brazil · November 15–17, 2019
+          </p>
+
+          <p data-i18n="footerNote" class="text-xs text-sand-200/60 mt-2">
+            International Surf Competition Portal · EN / PT / ES / FR
+          </p>
+        </div>
+
+        <!-- Author Credits -->
+        <div class="lg:text-right">
+
+          <p class="text-[10px] uppercase tracking-[0.22em] text-seafoam-400 font-bold mb-2">
+            Design & Development
+          </p>
+
+          <a
+            href="https://github.com/lee-cavalcanti"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block text-white font-bold text-base tracking-wide hover:text-seafoam-300 transition-colors"
+          >
+            LEE CAVALCANTI
+          </a>
+
+          <p class="text-xs text-sand-200/60 mt-1">
+            Independent Designer &amp; Front-end Developer
+          </p>
+
+          <p class="text-[11px] text-sand-200/45 mt-2">
+            Visual Design · Interface Architecture · Front-end Development
+          </p>
+        </div>
+      </div>
+
+      <!-- Copyright Line -->
+      <div class="mt-9 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+
+        <p class="text-[11px] text-sand-200/45">
+          © 2026 Lee Cavalcanti. All rights reserved.
+        </p>
+
+        <p class="text-[10px] text-sand-200/35 uppercase tracking-wider">
+          Original design &amp; code by Lee Cavalcanti
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*
+    =========================================================
+    BAHIA COAST SURF PRO 2019
+    JAVASCRIPT APPLICATION
+    AUTHOR: LEE CAVALCANTI
+    =========================================================
+
+    Original front-end implementation.
+
+    Features:
+    - Four-language translation system
+    - Dynamic schedule rendering
+    - Competition division selection
+    - Surf stance selection
+    - Registration form validation
+    - Registration confirmation summary
+    - Form reset and editing interactions
+
+    © 2026 Lee Cavalcanti. All rights reserved.
+    =========================================================
+    */
+
+    /**
+     * Client-side 4-language dictionary (EN, PT, ES, FR) for
+     * Bahia Coast Surf Pro 2019 — Praia do Forte.
+     */
+    const TRANSLATIONS = {
+      en: {
+        htmlLang: 'en',
+        navHighlights: 'Highlights',
+        navSchedule: 'Schedule & Divisions',
+        navRegister: 'Registration',
+        heroDateBadge: 'November 15–17, 2019',
+        heroTitleLine1: 'Bahia Coast Surf Pro',
+        heroTitleLine2: 'Praia do Forte 2019',
+        heroSubtitle: 'Three days of high-performance tropical surfing along the coconut-lined reefs and warm Atlantic swells of Praia do Forte, Mata de São João, Bahia, Brazil.',
+        heroPrimaryCta: 'Register Competitor',
+        heroSecondaryCta: 'View Schedule & Divisions',
+        locationLabel: 'Official Venue',
+        locationName: 'Praia do Forte · Mata de São João',
+        locationRegion: 'North Coast, Bahia, Brazil · 12°34′S 38°00′W',
+        statDatesLabel: 'Event Dates',
+        statDatesVal: 'Nov 15–17, 2019',
+        statWaterLabel: 'Water Temp',
+        statWaterVal: '26°C – 27°C',
+        statSwellLabel: 'Expected Swell',
+        statSwellVal: '3–5 ft Trade East',
+        statPurseLabel: 'Total Purse',
+        statPurseVal: 'R$ 60,000',
+        locationNote: 'Check-in & athlete briefing open Friday, Nov 15 at 07:00 BRT at the Praia do Forte Beach Arena. Boardshorts & rashguards recommended.',
+        highlightsEyebrow: 'Competition & Ocean Profile',
+        highlightsTitle: 'Built for Flow, Speed & Clean Reef Lines',
+        highlightsSubtitle: 'Set along Bahia’s protected coastal reserve, Praia do Forte pairs playful sandbars with groomed point and reef breaks ideal for progressive maneuvers and classic trim.',
+        card1Title: 'Warm Atlantic Swells',
+        card1Desc: 'Consistent mid-November trade swells push clean, rippable walls across the main reef and outer sandbanks with crystal-clear tropical water.',
+        card1Meta: '20-Minute Heats · Best 2 Waves',
+        card2Title: 'International Judging Criteria',
+        card2Desc: 'Surfers are scored on commitment, variety of maneuvers, speed, power, and flow across high-scoring sections—rewarding bold rail work and aerials.',
+        card2Meta: '5-Judge Panel · Priority System',
+        card3Title: 'Coastal Village & Culture',
+        card3Desc: 'Steps from the lineup, Praia do Forte offers pedestrian lanes, Baiano cuisine, live acoustic sets, and marine conservation awareness along the shore.',
+        card3Meta: 'Athlete Lounge · Live Heat Board',
+        scheduleEyebrow: 'Order of Events & Categories',
+        scheduleTitle: '3-Day Schedule & Divisions',
+        day1Tab: 'Day 1 · Nov 15',
+        day2Tab: 'Day 2 · Nov 16',
+        day3Tab: 'Day 3 · Nov 17',
+        divisionsTitle: 'Competition Divisions',
+        divisionsSubtitle: 'Open to national and international competitors. Select your division in the registration form below.',
+        divOpenMenTitle: 'Open Men (Shortboard)',
+        divOpenMenFee: 'R$ 180',
+        divOpenMenDesc: 'Premier performance division · 64 competitor cap',
+        divOpenWomenTitle: 'Open Women (Shortboard)',
+        divOpenWomenFee: 'R$ 160',
+        divOpenWomenDesc: 'Open women’s championship bracket · 32 competitor cap',
+        divJuniorTitle: 'Junior U18',
+        divJuniorFee: 'R$ 120',
+        divJuniorDesc: 'Athletes born on or after January 1, 2001 · 32 competitor cap',
+        divLongboardTitle: 'Classic Longboard',
+        divLongboardFee: 'R$ 150',
+        divLongboardDesc: 'Single-fin / noseriding showcase · Boards 9′0″+ · 24 competitor cap',
+        regEyebrow: '2019 Entry Desk',
+        regTitle: 'Competitor Registration',
+        regSubtitle: 'Reserve your spot for Bahia Coast Surf Pro 2019 at Praia do Forte. Receive an instant registration summary upon submission.',
+        labelFullName: 'Full Name *',
+        labelEmail: 'Email Address *',
+        labelCountry: 'Country / Nationality *',
+        labelDivision: 'Division / Category *',
+        labelStance: 'Surf Stance *',
+        labelBoard: 'Primary Surfboard Dimensions *',
+        labelNotes: 'Surf Club / Sponsor / Notes (Optional)',
+        labelRules: 'I confirm my participation for November 15–17, 2019 in Praia do Forte and agree to follow event water-safety rules, heat schedules, and ocean etiquette.',
+        submitBtn: 'Complete Registration',
+        resetBtn: 'Clear Form',
+        confirmTitle: 'Registration Confirmed',
+        confirmEventTag: 'NOV 15–17, 2019 · PRAIA DO FORTE',
+        editBtn: 'Edit Details',
+        footerLocation: 'Mata de São João, State of Bahia, Brazil · November 15–17, 2019',
+        footerNote: 'International Surf Competition Portal · EN / PT / ES / FR',
+
+        divisions: {
+          open_men: 'Open Men (Shortboard) — R$ 180',
+          open_women: 'Open Women (Shortboard) — R$ 160',
+          junior_u18: 'Junior U18 — R$ 120',
+          longboard: 'Classic Longboard — R$ 150',
+        },
+
+        stances: {
+          regular: 'Regular (Left foot forward)',
+          goofy: 'Goofy (Right foot forward)',
+        },
+
+        schedule: {
+          day1: {
+            heading: 'Friday, November 15 — Check-In & Opening Rounds',
+            items: [
+              {
+                time: '07:00',
+                title: 'Competitor Check-In & Jersey Distribution',
+                desc: 'Beach Arena tent opens; bring photo ID and board details.'
+              },
+              {
+                time: '08:00',
+                title: 'Surfer Briefing & Ocean Safety Call',
+                desc: 'Head judge review of reef conditions, tides, and heat rules.'
+              },
+              {
+                time: '09:00',
+                title: 'Open Men Round 1 & Junior U18 Opening Heats',
+                desc: 'Main break heats kick off under morning trade winds.'
+              },
+              {
+                time: '14:30',
+                title: 'Open Women Round 1 & Longboard Trials',
+                desc: 'Afternoon sessions across clean mid-tide lines.'
+              },
+            ],
+          },
+
+          day2: {
+            heading: 'Saturday, November 16 — Quarterfinals & Expression',
+            items: [
+              {
+                time: '07:30',
+                title: 'Morning Swell Check & Heat Draw Posting',
+                desc: 'Updated heat ladders posted at the Beach Arena and info board.'
+              },
+              {
+                time: '08:30',
+                title: 'Round of 32 & Quarterfinal Heats',
+                desc: 'High-stakes man-on-man and four-surfer elimination rounds.'
+              },
+              {
+                time: '13:30',
+                title: 'Classic Longboard Semifinals',
+                desc: 'Cross-stepping, trim, and noseriding showcase.'
+              },
+              {
+                time: '16:30',
+                title: 'Beach Cleanup & Sunset Coastal Gathering',
+                desc: 'Community reef & beach care initiative followed by sunset music.'
+              },
+            ],
+          },
+
+          day3: {
+            heading: 'Sunday, November 17 — Semifinals, Finals & Awards',
+            items: [
+              {
+                time: '08:00',
+                title: 'Semifinal Heats — All Divisions',
+                desc: 'Finalists battle for championship berths in peak morning conditions.'
+              },
+              {
+                time: '12:30',
+                title: 'Championship Finals (Junior, Longboard, Women, Men)',
+                desc: '30-minute showcase finals with live commentary.'
+              },
+              {
+                time: '15:30',
+                title: 'Awards Ceremony & Purse Presentation',
+                desc: 'Trophies, prize purse, and closing celebration in Praia do Forte.'
+              },
+            ],
+          },
+        },
+
+        validation: {
+          missingFields: 'Please fill out all required fields marked with * before submitting.',
+          invalidEmail: 'Please enter a valid email address.',
+          acceptRules: 'Please confirm your participation and agreement to event rules before submitting.',
+        },
+
+        summary: {
+          passPrefix: 'ENTRY PASS #',
+          athlete: 'Competitor',
+          email: 'Email',
+          country: 'Country',
+          division: 'Division',
+          stance: 'Stance',
+          board: 'Surfboard',
+          notes: 'Notes',
+          none: '—',
+          footnote: 'Present this confirmation code at the Praia do Forte Beach Arena check-in desk on Nov 15 from 07:00 BRT.',
+        },
+      },
+
+      pt: {
+        htmlLang: 'pt-BR',
+        navHighlights: 'Destaques',
+        navSchedule: 'Cronograma e Categorias',
+        navRegister: 'Inscrição',
+        heroDateBadge: '15 a 17 de Novembro de 2019',
+        heroTitleLine1: 'Bahia Coast Surf Pro',
+        heroTitleLine2: 'Praia do Forte 2019',
+        heroSubtitle: 'Três dias de surf de alta performance entre coqueirais, recifes e ondas tropicais do Atlântico na Praia do Forte, Mata de São João, Bahia, Brasil.',
+        heroPrimaryCta: 'Inscrever Atleta',
+        heroSecondaryCta: 'Ver Cronograma e Categorias',
+        locationLabel: 'Local Oficial',
+        locationName: 'Praia do Forte · Mata de São João',
+        locationRegion: 'Litoral Norte, Bahia, Brasil · 12°34′S 38°00′W',
+        statDatesLabel: 'Datas do Evento',
+        statDatesVal: '15–17 Nov 2019',
+        statWaterLabel: 'Temp. da Água',
+        statWaterVal: '26°C – 27°C',
+        statSwellLabel: 'Swell Previsto',
+        statSwellVal: '1m–1,5m Leste',
+        statPurseLabel: 'Premiação Total',
+        statPurseVal: 'R$ 60.000',
+        locationNote: 'Credenciamento e briefing de atletas abrem na sexta-feira, 15/11, às 07h na Arena da Praia do Forte. Recomendados boardshorts e lycra.',
+        highlightsEyebrow: 'Competição e Condições do Mar',
+        highlightsTitle: 'Feito para Fluidez, Velocidade e Linhas Limpas',
+        highlightsSubtitle: 'Na reserva costeira da Bahia, a Praia do Forte combina bancadas de areia divertidas e fundos de recife ideais para manobras progressivas e linha clássica.',
+        card1Title: 'Ondas Tropicais do Atlântico',
+        card1Desc: 'Os swells de leste de meados de novembro entregam paredes consistentes no recife e nas bancadas externas com água cristalina e morna.',
+        card1Meta: 'Baterias de 20 Min · 2 Melhores Ondas',
+        card2Title: 'Critérios Internacionais de Julgamento',
+        card2Desc: 'Os atletas são avaliados por compromisso, variedade de manobras, velocidade, força e fluidez nas seções críticas—valorizando bordas e aéreos.',
+        card2Meta: '5 Juízes · Sistema de Prioridade',
+        card3Title: 'Vila Costeira e Cultura Baiana',
+        card3Desc: 'A poucos passos do mar, a Praia do Forte reúne ruas charmosas, gastronomia baiana, música ao vivo e conscientização ambiental marinha.',
+        card3Meta: 'Lounge do Atleta · Placar em Tempo Real',
+        scheduleEyebrow: 'Ordem das Provas e Categorias',
+        scheduleTitle: 'Cronograma de 3 Dias e Categorias',
+        day1Tab: 'Dia 1 · 15 Nov',
+        day2Tab: 'Dia 2 · 16 Nov',
+        day3Tab: 'Dia 3 · 17 Nov',
+        divisionsTitle: 'Categorias da Competição',
+        divisionsSubtitle: 'Aberto a competidores nacionais e internacionais. Escolha sua categoria no formulário de inscrição abaixo.',
+        divOpenMenTitle: 'Open Masculino (Pranchinha)',
+        divOpenMenFee: 'R$ 180',
+        divOpenMenDesc: 'Categoria principal de performance · Limite de 64 atletas',
+        divOpenWomenTitle: 'Open Feminino (Pranchinha)',
+        divOpenWomenFee: 'R$ 160',
+        divOpenWomenDesc: 'Chave principal feminina · Limite de 32 atletas',
+        divJuniorTitle: 'Júnior Sub-18',
+        divJuniorFee: 'R$ 120',
+        divJuniorDesc: 'Atletas nascidos a partir de 1º de janeiro de 2001 · Limite de 32 atletas',
+        divLongboardTitle: 'Longboard Clássico',
+        divLongboardFee: 'R$ 150',
+        divLongboardDesc: 'Exibição monoquilha / bico · Pranchas 9′0″+ · Limite de 24 atletas',
+        regEyebrow: 'Central de Inscrições 2019',
+        regTitle: 'Inscrição de Competidor',
+        regSubtitle: 'Garanta sua vaga no Bahia Coast Surf Pro 2019 na Praia do Forte e receba o resumo da inscrição na hora.',
+        labelFullName: 'Nome Completo *',
+        labelEmail: 'E-mail *',
+        labelCountry: 'País / Nacionalidade *',
+        labelDivision: 'Categoria *',
+        labelStance: 'Base no Surf *',
+        labelBoard: 'Medidas da Prancha Principal *',
+        labelNotes: 'Associação / Patrocinador / Observações (Opcional)',
+        labelRules: 'Confirmo minha participação de 15 a 17 de novembro de 2019 na Praia do Forte e aceito as regras de segurança no mar, cronograma e etiqueta.',
+        submitBtn: 'Concluir Inscrição',
+        resetBtn: 'Limpar Campos',
+        confirmTitle: 'Inscrição Confirmada',
+        confirmEventTag: '15–17 NOV 2019 · PRAIA DO FORTE',
+        editBtn: 'Editar Dados',
+        footerLocation: 'Mata de São João, Estado da Bahia, Brasil · 15 a 17 de Novembro de 2019',
+        footerNote: 'Portal Internacional de Surf · EN / PT / ES / FR',
+
+        divisions: {
+          open_men: 'Open Masculino (Pranchinha) — R$ 180',
+          open_women: 'Open Feminino (Pranchinha) — R$ 160',
+          junior_u18: 'Júnior Sub-18 — R$ 120',
+          longboard: 'Longboard Clássico — R$ 150',
+        },
+
+        stances: {
+          regular: 'Regular (Pé esquerdo na frente)',
+          goofy: 'Goofy (Pé direito na frente)',
+        },
+
+        schedule: {
+          day1: {
+            heading: 'Sexta-feira, 15 de Novembro — Credenciamento e 1ª Fase',
+            items: [
+              {
+                time: '07:00',
+                title: 'Credenciamento e Entrega de Lycras',
+                desc: 'Tenda na Arena da Praia do Forte; traga documento com foto e pranchas.'
+              },
+              {
+                time: '08:00',
+                title: 'Briefing de Atletas e Segurança no Mar',
+                desc: 'Direção de prova apresenta condições do recife, maré e regras.'
+              },
+              {
+                time: '09:00',
+                title: '1ª Fase Open Masculino e Júnior Sub-18',
+                desc: 'Início das baterias no pico principal com brisa matinal.'
+              },
+              {
+                time: '14:30',
+                title: '1ª Fase Open Feminino e Classificatórias Longboard',
+                desc: 'Sessões da tarde nas linhas limpas de meia-maré.'
+              },
+            ],
+          },
+
+          day2: {
+            heading: 'Sábado, 16 de Novembro — Quartas de Final e Cultura',
+            items: [
+              {
+                time: '07:30',
+                title: 'Checagem do Swell e Publicação de Baterias',
+                desc: 'Chaves atualizadas no painel da arena e posto de informação.'
+              },
+              {
+                time: '08:30',
+                title: 'Baterias Eliminatórias e Quartas de Final',
+                desc: 'Duelos decisivos valendo vaga nas semifinais.'
+              },
+              {
+                time: '13:30',
+                title: 'Semifinais de Longboard Clássico',
+                desc: 'Caminhadas sobre a prancha, linha clássica e hang-five/ten.'
+              },
+              {
+                time: '16:30',
+                title: 'Mutirão de Limpeza Costeira e Pôr do Sol',
+                desc: 'Ação socioambiental na praia seguida de som acústico ao entardecer.'
+              },
+            ],
+          },
+
+          day3: {
+            heading: 'Domingo, 17 de Novembro — Semifinais, Finais e Premiação',
+            items: [
+              {
+                time: '08:00',
+                title: 'Semifinais de Todas as Categorias',
+                desc: 'Disputa pelas vagas na grande final nas ondas da manhã.'
+              },
+              {
+                time: '12:30',
+                title: 'Finais do Campeonato (Júnior, Longboard, Feminino, Masculino)',
+                desc: 'Baterias finais de 30 minutos com locução ao vivo.'
+              },
+              {
+                time: '15:30',
+                title: 'Cerimônia de Premiação e Encerramento',
+                desc: 'Entrega de troféus e premiação na Praia do Forte.'
+              },
+            ],
+          },
+        },
+
+        validation: {
+          missingFields: 'Por favor, preencha todos os campos obrigatórios marcados com * antes de enviar.',
+          invalidEmail: 'Por favor, insira um endereço de e-mail válido.',
+          acceptRules: 'Confirme sua participação e aceite as regras do evento para concluir a inscrição.',
+        },
+
+        summary: {
+          passPrefix: 'CREDENTIAL #',
+          athlete: 'Competidor',
+          email: 'E-mail',
+          country: 'País',
+          division: 'Categoria',
+          stance: 'Base',
+          board: 'Prancha',
+          notes: 'Observações',
+          none: '—',
+          footnote: 'Apresente este código de confirmação no credenciamento da Arena Praia do Forte em 15/11 a partir das 07h.',
+        },
+      },
+
+      es: {
+        htmlLang: 'es',
+        navHighlights: 'Destacados',
+        navSchedule: 'Cronograma y Divisiones',
+        navRegister: 'Inscripción',
+        heroDateBadge: '15 al 17 de Noviembre de 2019',
+        heroTitleLine1: 'Bahia Coast Surf Pro',
+        heroTitleLine2: 'Praia do Forte 2019',
+        heroSubtitle: 'Tres días de surf de alto nivel entre palmeras, arrecifes y olas cálidas del Atlántico en Praia do Forte, Mata de São João, Bahía, Brasil.',
+        heroPrimaryCta: 'Inscribir Competidor',
+        heroSecondaryCta: 'Ver Cronograma y Divisiones',
+        locationLabel: 'Sede Oficial',
+        locationName: 'Praia do Forte · Mata de São João',
+        locationRegion: 'Costa Norte, Bahía, Brasil · 12°34′S 38°00′W',
+        statDatesLabel: 'Fechas',
+        statDatesVal: '15–17 Nov 2019',
+        statWaterLabel: 'Temp. del Agua',
+        statWaterVal: '26°C – 27°C',
+        statSwellLabel: 'Swell Esperado',
+        statSwellVal: '3–5 ft Este',
+        statPurseLabel: 'Bolsa Total',
+        statPurseVal: 'R$ 60.000',
+        locationNote: 'Acreditación y briefing de atletas abren el viernes 15 de nov a las 07:00 BRT en la Arena Praia do Forte. Se recomiendan boardshorts y licra.',
+        highlightsEyebrow: 'Competición y Condiciones',
+        highlightsTitle: 'Hecho para la Fluidez, Velocidad y Líneas Limpias',
+        highlightsSubtitle: 'En la reserva costera de Bahía, Praia do Forte combina bancos de arena dinámicos y olas de arrecife ideales para maniobras progresivas y estilo clásico.',
+        card1Title: 'Swells Cálidos del Atlántico',
+        card1Desc: 'Los swells constantes de mediados de noviembre generan paredes limpias y maniobrables sobre el arrecife y los bancos exteriores con agua cristalina.',
+        card1Meta: 'Mangas de 20 Min · 2 Mejores Olas',
+        card2Title: 'Criterios Internacionales de Juzgamiento',
+        card2Desc: 'Se evalúa compromiso, variedad de maniobras, velocidad, potencia y fluidez en secciones clave, premiando giros sólidos y aéreos.',
+        card2Meta: 'Panel de 5 Jueces · Prioridad',
+        card3Title: 'Pueblo Costero y Cultura',
+        card3Desc: 'A pasos del mar, Praia do Forte ofrece calles peatonales, gastronomía bahiana, música en vivo y educación ambiental marina.',
+        card3Meta: 'Zona de Atletas · Marcador en Vivo',
+        scheduleEyebrow: 'Orden de Mangas y Categorías',
+        scheduleTitle: 'Cronograma de 3 Días y Divisiones',
+        day1Tab: 'Día 1 · 15 Nov',
+        day2Tab: 'Día 2 · 16 Nov',
+        day3Tab: 'Día 3 · 17 Nov',
+        divisionsTitle: 'Divisiones de Competencia',
+        divisionsSubtitle: 'Abierto a surfistas nacionales e internacionales. Selecciona tu división en el formulario de inscripción.',
+        divOpenMenTitle: 'Open Hombres (Shortboard)',
+        divOpenMenFee: 'R$ 180',
+        divOpenMenDesc: 'División principal de alto rendimiento · Cupo de 64 atletas',
+        divOpenWomenTitle: 'Open Mujeres (Shortboard)',
+        divOpenWomenFee: 'R$ 160',
+        divOpenWomenDesc: 'Cuadro principal femenino · Cupo de 32 atletas',
+        divJuniorTitle: 'Junior Sub-18',
+        divJuniorFee: 'R$ 120',
+        divJuniorDesc: 'Nacidos desde el 1 de enero de 2001 · Cupo de 32 atletas',
+        divLongboardTitle: 'Longboard Clásico',
+        divLongboardFee: 'R$ 150',
+        divLongboardDesc: 'Exhibición single-fin / noseriding · Tablas 9′0″+ · Cupo de 24 atletas',
+        regEyebrow: 'Mesa de Inscripciones 2019',
+        regTitle: 'Inscripción de Competidor',
+        regSubtitle: 'Reserva tu cupo para Bahia Coast Surf Pro 2019 en Praia do Forte y recibe un resumen inmediato al enviar.',
+        labelFullName: 'Nombre Completo *',
+        labelEmail: 'Correo Electrónico *',
+        labelCountry: 'País / Nacionalidad *',
+        labelDivision: 'División / Categoría *',
+        labelStance: 'Postura en la Tabla *',
+        labelBoard: 'Medidas de Tabla Principal *',
+        labelNotes: 'Club de Surf / Patrocinador / Notas (Opcional)',
+        labelRules: 'Confirmo mi participación del 15 al 17 de noviembre de 2019 en Praia do Forte y acepto las normas de seguridad, cronograma y etiqueta en el agua.',
+        submitBtn: 'Completar Inscripción',
+        resetBtn: 'Limpiar Formulario',
+        confirmTitle: 'Inscripción Confirmada',
+        confirmEventTag: '15–17 NOV 2019 · PRAIA DO FORTE',
+        editBtn: 'Editar Datos',
+        footerLocation: 'Mata de São João, Estado de Bahía, Brasil · 15 al 17 de Noviembre de 2019',
+        footerNote: 'Portal Internacional de Surf · EN / PT / ES / FR',
+
+        divisions: {
+          open_men: 'Open Hombres (Shortboard) — R$ 180',
+          open_women: 'Open Mujeres (Shortboard) — R$ 160',
+          junior_u18: 'Junior Sub-18 — R$ 120',
+          longboard: 'Longboard Clásico — R$ 150',
+        },
+
+        stances: {
+          regular: 'Regular (Pie izquierdo adelante)',
+          goofy: 'Goofy (Pie derecho adelante)',
+        },
+
+        schedule: {
+          day1: {
+            heading: 'Viernes 15 de Noviembre — Acreditación y Rondas Iniciales',
+            items: [
+              {
+                time: '07:00',
+                title: 'Acreditación y Entrega de Licras',
+                desc: 'Apertura en la Arena Praia do Forte; llevar identificación y tablas.'
+              },
+              {
+                time: '08:00',
+                title: 'Briefing de Surfistas y Seguridad',
+                desc: 'Revisión del jefe de jueces sobre arrecife, marea y reglas.'
+              },
+              {
+                time: '09:00',
+                title: 'Ronda 1 Open Hombres y Junior Sub-18',
+                desc: 'Comienzan las mangas en el pico principal con brisa matinal.'
+              },
+              {
+                time: '14:30',
+                title: 'Ronda 1 Open Mujeres y Clasificatorias Longboard',
+                desc: 'Mangas de tarde en líneas limpias de media marea.'
+              },
+            ],
+          },
+
+          day2: {
+            heading: 'Sábado 16 de Noviembre — Cuartos de Final y Encuentro Costero',
+            items: [
+              {
+                time: '07:30',
+                title: 'Reporte de Swell y Publicación de Mangas',
+                desc: 'Cuadros actualizados en la arena y tablero informativo.'
+              },
+              {
+                time: '08:30',
+                title: 'Rondas Eliminatorias y Cuartos de Final',
+                desc: 'Series decisivas rumbo a semifinales.'
+              },
+              {
+                time: '13:30',
+                title: 'Semifinales de Longboard Clásico',
+                desc: 'Caminatas, fluidez clásica y maniobras en la punta.'
+              },
+              {
+                time: '16:30',
+                title: 'Limpieza de Playa y Reunión al Atardecer',
+                desc: 'Jornada ambiental costera seguida de música al atardecer.'
+              },
+            ],
+          },
+
+          day3: {
+            heading: 'Domingo 17 de Noviembre — Semifinales, Finales y Premiación',
+            items: [
+              {
+                time: '08:00',
+                title: 'Semifinales — Todas las Divisiones',
+                desc: 'Búsqueda del pase a la final con buenas condiciones matinales.'
+              },
+              {
+                time: '12:30',
+                title: 'Finales del Campeonato (Junior, Longboard, Mujeres, Hombres)',
+                desc: 'Finales de 30 minutos con transmisión y locución en vivo.'
+              },
+              {
+                time: '15:30',
+                title: 'Ceremonia de Premiación y Cierre',
+                desc: 'Entrega de trofeos y premiación en Praia do Forte.'
+              },
+            ],
+          },
+        },
+
+        validation: {
+          missingFields: 'Por favor, completa todos los campos obligatorios marcados con * antes de enviar.',
+          invalidEmail: 'Por favor, ingresa un correo electrónico válido.',
+          acceptRules: 'Confirma tu participación y aceptación de las reglas del evento para continuar.',
+        },
+
+        summary: {
+          passPrefix: 'PASE #',
+          athlete: 'Competidor',
+          email: 'Correo',
+          country: 'País',
+          division: 'División',
+          stance: 'Postura',
+          board: 'Tabla',
+          notes: 'Notas',
+          none: '—',
+          footnote: 'Presenta este código en la acreditación de la Arena Praia do Forte el 15 de nov desde las 07:00 BRT.',
+        },
+      },
+
+      fr: {
+        htmlLang: 'fr',
+        navHighlights: 'Temps Forts',
+        navSchedule: 'Programme & Catégories',
+        navRegister: 'Inscription',
+        heroDateBadge: '15–17 Novembre 2019',
+        heroTitleLine1: 'Bahia Coast Surf Pro',
+        heroTitleLine2: 'Praia do Forte 2019',
+        heroSubtitle: 'Trois jours de surf haute performance entre cocotiers, récifs et houles chaudes de l’Atlantique à Praia do Forte, Mata de São João, Bahia, Brésil.',
+        heroPrimaryCta: 'Inscrire un Compétiteur',
+        heroSecondaryCta: 'Voir Programme & Catégories',
+        locationLabel: 'Site Officiel',
+        locationName: 'Praia do Forte · Mata de São João',
+        locationRegion: 'Côte Nord, Bahia, Brésil · 12°34′S 38°00′W',
+        statDatesLabel: 'Dates',
+        statDatesVal: '15–17 Nov 2019',
+        statWaterLabel: 'Temp. de l’Eau',
+        statWaterVal: '26°C – 27°C',
+        statSwellLabel: 'Houle Attendue',
+        statSwellVal: '3–5 pi Est',
+        statPurseLabel: 'Dotation Totale',
+        statPurseVal: 'R$ 60 000',
+        locationNote: 'Accueil des compétiteurs et briefing dès le vendredi 15 nov à 07h00 BRT à la Praia do Forte Beach Arena. Boardshorts et lycra conseillés.',
+        highlightsEyebrow: 'Compétition & Océan',
+        highlightsTitle: 'Conçu pour la Fluidité, la Vitesse et les Lignes Pures',
+        highlightsSubtitle: 'Au cœur de la réserve côtière de Bahia, Praia do Forte associe bancs de sable ludiques et vagues de récif propices aux manœuvres engagées et au style classique.',
+        card1Title: 'Houles Chaudes de l’Atlantique',
+        card1Desc: 'Les houles régulières de mi-novembre déroulent des murs propres sur le récif et les bancs extérieurs dans une eau tropicale limpide.',
+        card1Meta: 'Séries de 20 Min · 2 Meilleures Vagues',
+        card2Title: 'Critères Internationaux de Notation',
+        card2Desc: 'Les surfeurs sont jugés sur l’engagement, la variété des manœuvres, la vitesse, la puissance et la fluidité dans les sections clés.',
+        card2Meta: 'Jury de 5 Juges · Système de Priorité',
+        card3Title: 'Village Côtier & Culture',
+        card3Desc: 'À deux pas du spot, Praia do Forte offre des allées piétonnes, la gastronomie bahianaise, de la musique live et la sensibilisation marine.',
+        card3Meta: 'Espace Athlètes · Tableau en Direct',
+        scheduleEyebrow: 'Déroulement & Catégories',
+        scheduleTitle: 'Programme sur 3 Jours & Catégories',
+        day1Tab: 'Jour 1 · 15 Nov',
+        day2Tab: 'Jour 2 · 16 Nov',
+        day3Tab: 'Jour 3 · 17 Nov',
+        divisionsTitle: 'Catégories de Compétition',
+        divisionsSubtitle: 'Ouvert aux surfeurs brésiliens et internationaux. Sélectionnez votre catégorie dans le formulaire ci-dessous.',
+        divOpenMenTitle: 'Open Hommes (Shortboard)',
+        divOpenMenFee: 'R$ 180',
+        divOpenMenDesc: 'Catégorie reine de performance · Limite de 64 compétiteurs',
+        divOpenWomenTitle: 'Open Femmes (Shortboard)',
+        divOpenWomenFee: 'R$ 160',
+        divOpenWomenDesc: 'Tableau principal féminin · Limite de 32 compétitrices',
+        divJuniorTitle: 'Junior U18',
+        divJuniorFee: 'R$ 120',
+        divJuniorDesc: 'Né(e)s à partir du 1er janvier 2001 · Limite de 32 compétiteurs',
+        divLongboardTitle: 'Longboard Classique',
+        divLongboardFee: 'R$ 150',
+        divLongboardDesc: 'Démonstration single-fin / noseriding · Planches 9′0″+ · Limite de 24',
+        regEyebrow: 'Bureau des Inscriptions 2019',
+        regTitle: 'Inscription Compétiteur',
+        regSubtitle: 'Réservez votre place pour le Bahia Coast Surf Pro 2019 à Praia do Forte et obtenez un récapitulatif immédiat.',
+        labelFullName: 'Nom Complet *',
+        labelEmail: 'Adresse E-mail *',
+        labelCountry: 'Pays / Nationalité *',
+        labelDivision: 'Catégorie *',
+        labelStance: 'Position des Pieds (Stance) *',
+        labelBoard: 'Dimensions de la Planche Principale *',
+        labelNotes: 'Surf Club / Sponsor / Remarques (Optionnel)',
+        labelRules: 'Je confirme ma participation du 15 au 17 novembre 2019 à Praia do Forte et j’accepte les règles de sécurité, le programme et l’étiquette à l’eau.',
+        submitBtn: 'Valider l’Inscription',
+        resetBtn: 'Effacer le Formulaire',
+        confirmTitle: 'Inscription Confirmée',
+        confirmEventTag: '15–17 NOV 2019 · PRAIA DO FORTE',
+        editBtn: 'Modifier les Infos',
+        footerLocation: 'Mata de São João, État de Bahia, Brésil · 15–17 Novembre 2019',
+        footerNote: 'Portail International de Surf · EN / PT / ES / FR',
+
+        divisions: {
+          open_men: 'Open Hommes (Shortboard) — R$ 180',
+          open_women: 'Open Femmes (Shortboard) — R$ 160',
+          junior_u18: 'Junior U18 — R$ 120',
+          longboard: 'Longboard Classique — R$ 150',
+        },
+
+        stances: {
+          regular: 'Regular (Pied gauche devant)',
+          goofy: 'Goofy (Pied droit devant)',
+        },
+
+        schedule: {
+          day1: {
+            heading: 'Vendredi 15 Novembre — Accueil & Premiers Tours',
+            items: [
+              {
+                time: '07:00',
+                title: 'Accueil Compétiteurs & Remise des Lycras',
+                desc: 'Ouverture à la Beach Arena ; pièce d’identité et planches requises.'
+              },
+              {
+                time: '08:00',
+                title: 'Briefing Surfeurs & Sécurité Océan',
+                desc: 'Point du chef juge sur le récif, la marée et le règlement.'
+              },
+              {
+                time: '09:00',
+                title: 'Round 1 Open Hommes & Junior U18',
+                desc: 'Début des séries sur le pic principal sous la brise matinale.'
+              },
+              {
+                time: '14:30',
+                title: 'Round 1 Open Femmes & Qualifications Longboard',
+                desc: 'Sessions de l’après-midi sur des lignes propres à mi-marée.'
+              },
+            ],
+          },
+
+          day2: {
+            heading: 'Samedi 16 Novembre — Quarts de Finale & Ambiance Côtière',
+            items: [
+              {
+                time: '07:30',
+                title: 'Point Houle & Affichage des Séries',
+                desc: 'Tableaux mis à jour à la Beach Arena et au point info.'
+              },
+              {
+                time: '08:30',
+                title: 'Séries Éliminatoires & Quarts de Finale',
+                desc: 'Confrontations décisives pour rejoindre les demi-finales.'
+              },
+              {
+                time: '13:30',
+                title: 'Demi-Finales Longboard Classique',
+                desc: 'Pas croisés, trajectoires classiques et nose-riding.'
+              },
+              {
+                time: '16:30',
+                title: 'Nettoyage du Littoral & Rassemblement Coucher de Soleil',
+                desc: 'Action environnementale sur la plage suivie d’un set acoustique.'
+              },
+            ],
+          },
+
+          day3: {
+            heading: 'Dimanche 17 Novembre — Demi-Finales, Finales & Remise des Prix',
+            items: [
+              {
+                time: '08:00',
+                title: 'Demi-Finales — Toutes Catégories',
+                desc: 'Dernière ligne droite vers les finales dans les vagues du matin.'
+              },
+              {
+                time: '12:30',
+                title: 'Finales du Championnat (Junior, Longboard, Femmes, Hommes)',
+                desc: 'Finales de 30 minutes commentées en direct.'
+              },
+              {
+                time: '15:30',
+                title: 'Remise des Prix & Clôture',
+                desc: 'Trophées, dotations et célébration à Praia do Forte.'
+              },
+            ],
+          },
+        },
+
+        validation: {
+          missingFields: 'Veuillez renseigner tous les champs obligatoires marqués d’un * avant d’envoyer.',
+          invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
+          acceptRules: 'Veuillez confirmer votre participation et accepter le règlement avant de valider.',
+        },
+
+        summary: {
+          passPrefix: 'DOSSARD #',
+          athlete: 'Compétiteur',
+          email: 'E-mail',
+          country: 'Pays',
+          division: 'Catégorie',
+          stance: 'Stance',
+          board: 'Planche',
+          notes: 'Remarques',
+          none: '—',
+          footnote: 'Présentez ce code à l’accueil de la Praia do Forte Beach Arena le 15 nov dès 07h00 BRT.',
+        },
+      },
+    };
+
+    /*
+    =========================================================
+    APPLICATION STATE
+    =========================================================
+    */
+
+    let currentLang = 'en';
+    let activeDay = 'day1';
+    let lastRegistrationData = null;
+
+    /*
+    =========================================================
+    DOM REFERENCES
+    =========================================================
+    */
+
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const dayTabs = document.querySelectorAll('.day-tab');
+
+    const scheduleDayHeading = document.getElementById('scheduleDayHeading');
+    const scheduleList = document.getElementById('scheduleList');
+
+    const divisionSelect = document.getElementById('division');
+    const stanceSelect = document.getElementById('stance');
+
+    const registrationForm = document.getElementById('registrationForm');
+    const formAlert = document.getElementById('formAlert');
+
+    const confirmationCard = document.getElementById('confirmationCard');
+    const confirmPassCode = document.getElementById('confirmPassCode');
+    const confirmDetails = document.getElementById('confirmDetails');
+    const confirmFootnote = document.getElementById('confirmFootnote');
+
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const editRegistrationBtn = document.getElementById('editRegistrationBtn');
+
+    /**
+     * Updates all static [data-i18n] nodes, form selects, schedule,
+     * active language button styles, and active confirmation summary if visible.
+     */
+    function applyLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+
+      currentLang = lang;
+
+      const dict = TRANSLATIONS[lang];
+
+      document.documentElement.lang = dict.htmlLang;
+
+      // Update all elements tagged with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update language toggle visual states
+      langButtons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-lang') === lang;
+
+        btn.classList.toggle('bg-seafoam-400', isSelected);
+        btn.classList.toggle('text-navy-950', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-sand-200/80', !isSelected);
+        btn.classList.toggle('hover:text-white', !isSelected);
+
+        btn.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      // Refresh select options while preserving current selection
+      populateSelectOptions(divisionSelect, dict.divisions);
+      populateSelectOptions(stanceSelect, dict.stances);
+
+      // Re-render schedule for active day
+      renderSchedule(activeDay);
+
+      // Re-render confirmation summary in selected language if currently displayed
+      if (lastRegistrationData && !confirmationCard.classList.contains('hidden')) {
+        renderConfirmationSummary(lastRegistrationData);
+      }
+    }
+
+    /**
+     * Populates a <select> element from a key-label map while keeping the selected value.
+     */
+    function populateSelectOptions(selectEl, optionsMap) {
+      const previousValue = selectEl.value;
+
+      selectEl.innerHTML = '';
+
+      Object.entries(optionsMap).forEach(([value, label]) => {
+        const option = document.createElement('option');
+
+        option.value = value;
+        option.textContent = label;
+
+        selectEl.appendChild(option);
+      });
+
+      if (previousValue && Object.prototype.hasOwnProperty.call(optionsMap, previousValue)) {
+        selectEl.value = previousValue;
+      }
+    }
+
+    /**
+     * Renders schedule items for the selected day ('day1', 'day2', or 'day3').
+     */
+    function renderSchedule(dayKey) {
+      activeDay = dayKey;
+
+      const dayData = TRANSLATIONS[currentLang].schedule[dayKey];
+
+      if (!dayData) return;
+
+      dayTabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-day') === dayKey;
+
+        tab.classList.toggle('bg-navy-900', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('text-navy-800', !isActive);
+        tab.classList.toggle('hover:bg-sand-100', !isActive);
+
+        tab.setAttribute('aria-selected', String(isActive));
+      });
+
+      scheduleDayHeading.textContent = dayData.heading;
+
+      scheduleList.innerHTML = '';
+
+      dayData.items.forEach((item) => {
+        const li = document.createElement('li');
+
+        li.className = 'flex items-start gap-4 p-4 rounded-2xl bg-sand-50 border border-sand-200/80';
+
+        const timeBadge = document.createElement('span');
+
+        timeBadge.className = 'px-3 py-1.5 rounded-xl bg-navy-900 text-seafoam-300 text-xs font-bold tracking-wide shrink-0';
+        timeBadge.textContent = item.time;
+
+        const content = document.createElement('div');
+
+        const title = document.createElement('h4');
+
+        title.className = 'text-sm sm:text-base font-bold text-navy-900';
+        title.textContent = item.title;
+
+        const desc = document.createElement('p');
+
+        desc.className = 'text-xs sm:text-sm text-navy-800/75 mt-1 leading-relaxed';
+        desc.textContent = item.desc;
+
+        content.appendChild(title);
+        content.appendChild(desc);
+
+        li.appendChild(timeBadge);
+        li.appendChild(content);
+
+        scheduleList.appendChild(li);
+      });
+    }
+
+    /**
+     * Displays a non-blocking alert message inside the registration card.
+     */
+    function showAlert(message, type = 'error') {
+      formAlert.textContent = message;
+
+      formAlert.classList.remove(
+        'hidden',
+        'bg-red-50',
+        'text-red-800',
+        'border-red-200',
+        'bg-seafoam-400/15',
+        'text-navy-900',
+        'border-seafoam-500/40'
+      );
+
+      if (type === 'error') {
+        formAlert.classList.add(
+          'bg-red-50',
+          'text-red-800',
+          'border-red-200'
+        );
+      } else {
+        formAlert.classList.add(
+          'bg-seafoam-400/15',
+          'text-navy-900',
+          'border-seafoam-500/40'
+        );
+      }
+    }
+
+    /**
+     * Hides the form status message.
+     */
+    function hideAlert() {
+      formAlert.classList.add('hidden');
+      formAlert.textContent = '';
+    }
+
+    /**
+     * Renders the instant confirmation summary card with localized labels.
+     */
+    function renderConfirmationSummary(data) {
+      const dict = TRANSLATIONS[currentLang];
+      const sum = dict.summary;
+
+      confirmPassCode.textContent = `${sum.passPrefix}${data.passCode}`;
+      confirmFootnote.textContent = sum.footnote;
+
+      const rows = [
+        { label: sum.athlete, value: data.fullName },
+        { label: sum.email, value: data.email },
+        { label: sum.country, value: data.country },
+        { label: sum.division, value: dict.divisions[data.division] || data.division },
+        { label: sum.stance, value: dict.stances[data.stance] || data.stance },
+        { label: sum.board, value: data.boardSpec },
+        { label: sum.notes, value: data.notes ? data.notes : sum.none },
+      ];
+
+      confirmDetails.innerHTML = '';
+
+      rows.forEach((row) => {
+        const wrapper = document.createElement('div');
+
+        wrapper.className = 'bg-white rounded-2xl p-3.5 border border-sand-200/90';
+
+        const dt = document.createElement('dt');
+
+        dt.className = 'text-xs font-semibold uppercase tracking-wider text-navy-800/60';
+        dt.textContent = row.label;
+
+        const dd = document.createElement('dd');
+
+        dd.className = 'text-sm font-bold text-navy-900 mt-1 break-words';
+        dd.textContent = row.value;
+
+        wrapper.appendChild(dt);
+        wrapper.appendChild(dd);
+
+        confirmDetails.appendChild(wrapper);
+      });
+
+      confirmationCard.classList.remove('hidden');
+    }
+
+    /*
+    =========================================================
+    EVENT LISTENERS
+    =========================================================
+    */
+
+    // Event listeners for language switcher
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedLang = btn.getAttribute('data-lang');
+
+        applyLanguage(selectedLang);
+      });
+    });
+
+    // Event listeners for schedule day tabs
+    dayTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const dayKey = tab.getAttribute('data-day');
+
+        renderSchedule(dayKey);
+      });
+    });
+
+    /*
+    =========================================================
+    REGISTRATION FORM SUBMISSION & VALIDATION
+    =========================================================
+    */
+
+    registrationForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      hideAlert();
+
+      const dict = TRANSLATIONS[currentLang];
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const country = document.getElementById('country').value.trim();
+
+      const division = divisionSelect.value;
+      const stance = stanceSelect.value;
+
+      const boardSpec = document.getElementById('boardSpec').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      const accepted = document.getElementById('acceptRules').checked;
+
+      if (!fullName || !email || !country || !boardSpec) {
+        showAlert(dict.validation.missingFields, 'error');
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(email)) {
+        showAlert(dict.validation.invalidEmail, 'error');
+        return;
+      }
+
+      if (!accepted) {
+        showAlert(dict.validation.acceptRules, 'error');
+        return;
+      }
+
+      const passCode = lastRegistrationData
+        ? lastRegistrationData.passCode
+        : `PDF19-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      lastRegistrationData = {
+        passCode,
+        fullName,
+        email,
+        country,
+        division,
+        stance,
+        boardSpec,
+        notes,
+      };
+
+      renderConfirmationSummary(lastRegistrationData);
+
+      confirmationCard.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
+    });
+
+    /*
+    =========================================================
+    FORM RESET
+    =========================================================
+    */
+
+    resetFormBtn.addEventListener('click', () => {
+      registrationForm.reset();
+
+      hideAlert();
+
+      confirmationCard.classList.add('hidden');
+
+      lastRegistrationData = null;
+
+      populateSelectOptions(
+        divisionSelect,
+        TRANSLATIONS[currentLang].divisions
+      );
+
+      populateSelectOptions(
+        stanceSelect,
+        TRANSLATIONS[currentLang].stances
+      );
+    });
+
+    /*
+    =========================================================
+    EDIT REGISTRATION
+    =========================================================
+    */
+
+    editRegistrationBtn.addEventListener('click', () => {
+      document.getElementById('fullName').focus();
+
+      registrationForm.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    });
+
+    /*
+    =========================================================
+    APPLICATION INITIALIZATION
+    =========================================================
+    */
+
+    // Initialize default language and schedule on load
+    applyLanguage('en');
+
+    /*
+    =========================================================
+    END OF APPLICATION SCRIPT
+    =========================================================
+
+    Design & Development:
+    LEE CAVALCANTI
+    Independent Designer & Front-end Developer
+
+    GitHub:
+    https://github.com/lee-cavalcanti
+
+    © 2026 Lee Cavalcanti. All rights reserved.
+    =========================================================
+    */
+  </script>
+
+</body>
+</html>
